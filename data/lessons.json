@@ -1,0 +1,826 @@
+[
+  {
+    "id": "hello_world",
+    "title": "Hello, World!",
+    "explanation": "Every Python program can print text to the screen with the print() function. Whatever you put inside the parentheses (usually in quotes, making it a 'string') gets shown to the user.\n\nExample:\nprint(\"I am learning Python!\")",
+    "task": "Use print() to display the message: Hello, Python Practice Program!",
+    "starter_code": "# Write your code below this line\n",
+    "check": {
+      "type": "stdout_contains",
+      "value": "Hello, Python Practice Program!"
+    },
+    "hint": "print() takes whatever is inside the parentheses, in quotes, and shows it on screen. Don't forget the quotes around your text.",
+    "group": "Fundamentals"
+  },
+  {
+    "id": "variables",
+    "title": "Variables",
+    "explanation": "A variable is a name that stores a value, like a labeled box. You create one with '=':\n\nname = \"Ada\"\nage = 28\n\nYou can print variables directly, or combine them into a sentence using an f-string: put an 'f' right before the quotes and put variable names inside {curly braces}.\n\nprint(f\"{name} is {age} years old\")",
+    "task": "Create a variable called 'name' with your name, and a variable called 'age' with your age. Then print an f-string sentence using both: f\"My name is {name} and I am {age} years old\"",
+    "starter_code": "name = \"\"\nage = 0\n\n# Print your f-string sentence below\n",
+    "check": {
+      "type": "stdout_contains",
+      "value": "My name is"
+    },
+    "hint": "Inside an f-string, curly braces {} let you drop a variable's value right into the text. Make sure the string starts with f before the opening quote.",
+    "group": "Fundamentals"
+  },
+  {
+    "id": "math_operators",
+    "title": "Doing Math",
+    "explanation": "Python can do arithmetic with +, -, *, / (divide), and ** (power). Order of operations works like normal math.\n\nExample:\nresult = (4 + 2) * 3\nprint(result)",
+    "task": "Compute the result of (7 + 3) * 2 and store it in a variable called 'result'. Then print result.",
+    "starter_code": "result = 0\nprint(result)\n",
+    "check": {
+      "type": "var_equals",
+      "var": "result",
+      "value": 20
+    },
+    "hint": "Python follows normal order of operations. (7 + 3) * 2 means add first because of the parentheses, then multiply.",
+    "group": "Fundamentals"
+  },
+  {
+    "id": "conditionals",
+    "title": "Making Decisions (if/else)",
+    "explanation": "Programs make decisions with if / elif / else. The indented block under a condition only runs when that condition is True.\n\nExample:\ntemperature = 15\nif temperature > 20:\n    print(\"warm\")\nelse:\n    print(\"cool\")",
+    "task": "Create a variable 'score' set to 85. If score is 90 or above print \"A\", elif it's 80 or above print \"B\", else print \"C\".",
+    "starter_code": "score = 85\n\n# Write your if/elif/else below\n",
+    "check": {
+      "type": "stdout_contains",
+      "value": "B"
+    },
+    "hint": "Check score >= 90 first, then score >= 80 as the elif. Since score is 85, it should land in the elif branch.",
+    "group": "Control Flow"
+  },
+  {
+    "id": "loops",
+    "title": "Repeating with Loops",
+    "explanation": "A 'for' loop repeats code for each item in a sequence. range(n) gives the numbers 0 up to (not including) n.\n\nExample:\nfor i in range(3):\n    print(i)\n# prints 0, 1, 2",
+    "task": "Use a for loop with range(5) to print the numbers 1 through 5 (hint: print(i + 1)).",
+    "starter_code": "# Write your for loop below\n",
+    "check": {
+      "type": "stdout_contains",
+      "value": "1\n2\n3\n4\n5"
+    },
+    "hint": "range(5) gives you 0, 1, 2, 3, 4. Add 1 to each number before printing to get 1 through 5.",
+    "group": "Control Flow"
+  },
+  {
+    "id": "lists",
+    "title": "Lists",
+    "explanation": "A list stores multiple values in order, written with square brackets. You access items by index, starting at 0.\n\nExample:\nfruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[0])   # apple\nfruits.append(\"date\")\nprint(len(fruits)) # 4",
+    "task": "Create a list called 'colors' with three color names. Append a fourth color. Print the length of the list.",
+    "starter_code": "colors = []\n\n# Add colors, append one more, then print len(colors)\n",
+    "check": {
+      "type": "var_len_equals",
+      "var": "colors",
+      "value": 4
+    },
+    "hint": "Square brackets make a list: colors = [\"red\", \"green\", \"blue\"]. Use colors.append(\"...\") to add a fourth, then print(len(colors)).",
+    "group": "Data Structures"
+  },
+  {
+    "id": "functions",
+    "title": "Functions",
+    "explanation": "A function is a reusable block of code. You define one with 'def', give it a name and parameters, and use 'return' to send back a result.\n\nExample:\ndef square(n):\n    return n * n\n\nprint(square(5))  # 25",
+    "task": "Write a function called 'double' that takes a number and returns double its value. Call double(6) and print the result.",
+    "starter_code": "def double(n):\n    # your code here\n    pass\n\nprint(double(6))\n",
+    "check": {
+      "type": "stdout_contains",
+      "value": "12"
+    },
+    "hint": "Inside the function, return n * 2. Then double(6) will give you 12 when you print it.",
+    "group": "Functions & Code Organization"
+  },
+  {
+    "id": "build_a_lesson",
+    "title": "Build the Next Lesson (Meta!)",
+    "explanation": "Python Practice Program itself is just a Python program reading lesson data from data/lessons.json. Every lesson you just completed is one entry in a JSON list of objects with fields like id, title, explanation, task, starter_code, and check.\n\nThis time, instead of writing code in the editor, open data/lessons.json in a text editor (VS Code, Notepad, whatever you like) and add a NEW lesson object to the end of the list -- about anything you want to learn or remember. Give it a unique 'id', a 'title', an 'explanation', a 'task', 'starter_code', and a check of type 'stdout_contains' with some 'value' you expect your future code to print.\n\nSave the file, then click 'Check My Work' below -- Python Practice Program will reload lessons.json from disk and check that a new lesson exists.",
+    "task": "Add a new lesson object to data/lessons.json, save the file, then click Check My Work.",
+    "starter_code": "# This lesson is edited in data/lessons.json, not here.\n# Click 'Check My Work' once you've saved a new lesson entry.\n",
+    "check": {
+      "type": "meta_lesson_count",
+      "min_count": 9
+    },
+    "hint": "Copy the shape of an existing lesson object exactly, including the commas between fields, and don't forget a comma between this lesson and the one before it in the list.",
+    "group": "Bonus: Extend Python Practice Program"
+  },
+  {
+    "id": "lesson creation test",
+    "title": "9. This is a test assignment",
+    "explanation": "This is just a trial to see an example of how to add and create new lessons.",
+    "task": "for this task I will have you make a list containing 'I' 'have' 'done' 'it' then print it out.",
+    "starter_code": "#please place your code here",
+    "check": {
+      "type": "stdout_contains",
+      "value": "I\nhave\ndone\nit"
+    },
+    "hint": "A list literal looks like [\"I\", \"have\", \"done\", \"it\"] \u2014 printing a list shows it with brackets and commas, which still contains the words you're checking for.",
+    "group": "Bonus: Extend Python Practice Program"
+  },
+  {
+    "id": "dictionaries",
+    "title": "Dictionaries",
+    "explanation": "A dictionary stores key-value pairs, written with curly braces. Instead of a numeric index like a list, you look values up by key.\n\nExample:\nperson = {\"name\": \"Ada\", \"job\": \"Programmer\"}\nprint(person[\"name\"])   # Ada",
+    "task": "Create a dictionary called 'book' with a key 'title' set to \"Dune\" and a key 'author' set to \"Frank Herbert\". Then print book['title'] and book['author'] however you like.",
+    "starter_code": "book = {}\n\n# fill in 'title' and 'author', then print them\n",
+    "hint": "book = {\"title\": \"Dune\", \"author\": \"Frank Herbert\"} \u2014 the check just looks at the dictionary itself, not what you print.",
+    "check": {
+      "type": "var_equals",
+      "var": "book",
+      "value": {
+        "title": "Dune",
+        "author": "Frank Herbert"
+      }
+    },
+    "group": "Data Structures"
+  },
+  {
+    "id": "while_loops",
+    "title": "While Loops",
+    "explanation": "A 'while' loop repeats as long as a condition stays True. You must change something inside the loop, or it never ends!\n\nExample:\nn = 3\nwhile n > 0:\n    print(n)\n    n -= 1",
+    "task": "Use a while loop to print a countdown from 5 to 1 (5, 4, 3, 2, 1), each on its own line.",
+    "starter_code": "n = 5\n\n# write your while loop below\n",
+    "hint": "while n > 0: print(n) and then n -= 1 inside the loop. If you forget n -= 1, the loop runs forever.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "5\n4\n3\n2\n1"
+    },
+    "group": "Control Flow"
+  },
+  {
+    "id": "string_methods",
+    "title": "String Methods",
+    "explanation": "Strings come with built-in methods you call with a dot: .strip() removes leading/trailing whitespace, .upper() makes everything uppercase, .lower() makes it lowercase, .replace(old, new) swaps text.\n\nExample:\ns = \"  hi  \"\nprint(s.strip().upper())   # HI",
+    "task": "Take s = \"  Hello World  \", strip the extra whitespace and convert it to uppercase, then print the result. Expected output: HELLO WORLD",
+    "starter_code": "s = \"  Hello World  \"\n\n# strip and uppercase s, then print it\n",
+    "hint": "You can chain methods: s.strip().upper(). strip() runs first, then upper() runs on the result.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "HELLO WORLD"
+    },
+    "group": "Strings & Text Processing"
+  },
+  {
+    "id": "classes",
+    "title": "Classes",
+    "explanation": "A class is a blueprint for creating objects. __init__ runs when you create a new object and sets up its starting attributes. Other methods are functions defined inside the class that can use self to access those attributes.\n\nExample:\nclass Dog:\n    def __init__(self, name):\n        self.name = name\n    def bark(self):\n        return f\"{self.name} says Woof!\"\n\nrex = Dog(\"Rex\")\nprint(rex.bark())",
+    "task": "Define a class Cat with __init__(self, name) and a method meow(self) that returns f\"{self.name} says Meow!\". Create a Cat named \"Whiskers\" and print the result of calling meow().",
+    "starter_code": "class Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def meow(self):\n        pass\n\n# create a Cat named Whiskers and print whiskers.meow()\n",
+    "hint": "Inside meow, return f\"{self.name} says Meow!\". Then: whiskers = Cat(\"Whiskers\"); print(whiskers.meow())",
+    "check": {
+      "type": "stdout_contains",
+      "value": "Whiskers says Meow!"
+    },
+    "group": "Object-Oriented Programming"
+  },
+  {
+    "id": "getting_input",
+    "title": "Getting Input from the User",
+    "group": "Fundamentals",
+    "explanation": "input() pauses your program and waits for the user to type something, then returns it as a string.\n\nExample:\nname = input(\"What is your name? \")\nprint(f\"Hi, {name}!\")\n\nNote: Python Practice Program can't wait for real keyboard input here, so input() is simulated -- it always 'types' the text \"Ada\" and returns immediately.",
+    "task": "Ask for the user's name using input(), store it in a variable called name, and print f\"Hi, {name}!\".",
+    "starter_code": "name = input(\"What is your name? \")\n\n# print a greeting using name\n",
+    "hint": "input() always returns \"Ada\" here. Store it: name = input(...), then print(f\"Hi, {name}!\").",
+    "check": {
+      "type": "stdout_contains",
+      "value": "Hi, Ada!"
+    }
+  },
+  {
+    "id": "type_conversion",
+    "title": "Type Conversion",
+    "group": "Fundamentals",
+    "explanation": "Values have types: \"5\" is a string, 5 is an int. int(), float(), and str() convert between them. \"5\" + \"3\" joins text into \"53\", but int(\"5\") + int(\"3\") adds numbers to get 8.\n\nExample:\nprint(int(\"10\") + 5)   # 15",
+    "task": "You're given two strings, a = \"12\" and b = \"8\". Convert both to integers and print their sum (should print 20).",
+    "starter_code": "a = \"12\"\nb = \"8\"\n\n# convert a and b to int, add them, and print the result\n",
+    "hint": "print(int(a) + int(b))",
+    "check": {
+      "type": "stdout_contains",
+      "value": "20"
+    }
+  },
+  {
+    "id": "comments_style",
+    "title": "Comments & Code Style",
+    "group": "Fundamentals",
+    "explanation": "Comments start with # and are ignored when code runs -- they're notes for humans. Good code uses clear variable names and comments to explain *why*, not *what* (the code already shows what).\n\nExample:\n# convert Celsius to Fahrenheit\ntemp_f = temp_c * 9 / 5 + 32",
+    "task": "Write a comment explaining what the variable below is for, then print it.",
+    "starter_code": "# TODO: add a comment above explaining this variable\nplayer_score = 100\nprint(player_score)\n",
+    "hint": "Comments don't change whether this passes -- just make sure player_score still prints. Try: # tracks the player's current score",
+    "check": {
+      "type": "stdout_contains",
+      "value": "100"
+    }
+  },
+  {
+    "id": "comparison_logical",
+    "title": "Comparison & Logical Operators",
+    "group": "Control Flow",
+    "explanation": "Comparisons (==, !=, <, >, <=, >=) produce True/False. Combine conditions with `and` (both must be true), `or` (either can be true), and `not` (flips it).\n\nExample:\nage = 20\nhas_ticket = True\nprint(age >= 18 and has_ticket)   # True",
+    "task": "Create age = 16 and has_permission = True. Print True only if age is at least 18 OR has_permission is True (use `or`).",
+    "starter_code": "age = 16\nhas_permission = True\n\n# print the or-condition result below\n",
+    "hint": "print(age >= 18 or has_permission) -- since has_permission is True, the whole thing is True.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "True"
+    }
+  },
+  {
+    "id": "break_continue",
+    "title": "Break & Continue",
+    "group": "Control Flow",
+    "explanation": "`break` exits a loop immediately. `continue` skips to the next iteration without finishing the current one.\n\nExample:\nfor i in range(5):\n    if i == 3:\n        break\n    print(i)\n# prints 0, 1, 2",
+    "task": "Loop over range(10). Skip even numbers with continue, and stop with break once you've printed three odd numbers (1, 3, 5).",
+    "starter_code": "count = 0\nfor i in range(10):\n    # skip even numbers, and break after printing 3 odd numbers\n    pass\n",
+    "hint": "if i % 2 == 0: continue -- then print(i), increment a counter, and break when the counter hits 3.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "1\n3\n5"
+    }
+  },
+  {
+    "id": "nested_loops",
+    "title": "Nested Loops",
+    "group": "Control Flow",
+    "explanation": "You can put a loop inside another loop. The inner loop finishes completely for each single step of the outer loop -- handy for grids, tables, and patterns.\n\nExample:\nfor row in range(2):\n    for col in range(3):\n        print(row, col)",
+    "task": "Use nested for loops to print a 3x3 grid of stars: three lines, each containing exactly '***'.",
+    "starter_code": "for row in range(3):\n    line = \"\"\n    # build up a line of 3 stars using an inner loop\n    print(line)\n",
+    "hint": "Inner loop: for col in range(3): line += \"*\" -- then print(line) after the inner loop finishes.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "***\n***\n***"
+    }
+  },
+  {
+    "id": "list_methods",
+    "title": "List Methods",
+    "group": "Data Structures",
+    "explanation": "Lists have handy built-in methods: .append(x) adds to the end, .remove(x) deletes the first matching value, .sort() sorts in place, .reverse() flips the order.\n\nExample:\nnums = [3, 1, 2]\nnums.sort()\nprint(nums)   # [1, 2, 3]",
+    "task": "Start with nums = [5, 3, 1, 4, 2]. Sort it, then print it.",
+    "starter_code": "nums = [5, 3, 1, 4, 2]\n\n# sort nums, then print it\n",
+    "hint": "nums.sort() sorts in place -- then print(nums).",
+    "check": {
+      "type": "var_equals",
+      "var": "nums",
+      "value": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "id": "tuples",
+    "title": "Tuples",
+    "group": "Data Structures",
+    "explanation": "A tuple is like a list but immutable -- once created, you can't change its contents. Written with parentheses.\n\nExample:\npoint = (3, 4)\nprint(point[0])   # 3",
+    "task": "Create a tuple called point containing 10 and 20. Print point[0] + point[1] (should print 30).",
+    "starter_code": "point = (10, 20)\n\n# print the sum of point[0] and point[1]\n",
+    "hint": "print(point[0] + point[1])",
+    "check": {
+      "type": "stdout_contains",
+      "value": "30"
+    }
+  },
+  {
+    "id": "sets_basics",
+    "title": "Sets",
+    "group": "Data Structures",
+    "explanation": "A set stores unique values with no duplicates and no guaranteed order. Great for removing duplicates or checking membership fast.\n\nExample:\nnums = {1, 2, 2, 3}\nprint(nums)        # {1, 2, 3}\nprint(3 in nums)    # True",
+    "task": "Turn the list [1, 2, 2, 3, 3, 3, 4] into a set called unique_nums, then print its length.",
+    "starter_code": "nums = [1, 2, 2, 3, 3, 3, 4]\n\n# turn nums into a set called unique_nums, then print its length\n",
+    "hint": "unique_nums = set(nums), then print(len(unique_nums)) -- should be 4.",
+    "check": {
+      "type": "var_len_equals",
+      "var": "unique_nums",
+      "value": 4
+    }
+  },
+  {
+    "id": "list_comprehensions",
+    "title": "List Comprehensions",
+    "group": "Data Structures",
+    "explanation": "A list comprehension builds a new list in one line: [expression for item in iterable]. It's a compact replacement for a for-loop that appends to a list.\n\nExample:\nsquares = [n * n for n in range(5)]\nprint(squares)   # [0, 1, 4, 9, 16]",
+    "task": "Use a list comprehension to create evens, a list of even numbers from 0 to 10 (inclusive), then print it.",
+    "starter_code": "# build evens using a list comprehension\nevens = []\nprint(evens)\n",
+    "hint": "evens = [n for n in range(11) if n % 2 == 0]",
+    "check": {
+      "type": "var_equals",
+      "var": "evens",
+      "value": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    }
+  },
+  {
+    "id": "nested_data_structures",
+    "title": "Nested Data Structures",
+    "group": "Data Structures",
+    "explanation": "Data structures can nest: a list of dictionaries is a very common shape, e.g. representing multiple records (like rows in a table).\n\nExample:\npeople = [{\"name\": \"Ada\"}, {\"name\": \"Grace\"}]\nprint(people[1][\"name\"])   # Grace",
+    "task": "Create a list called people with two dictionaries: {\"name\": \"Ada\", \"age\": 28} and {\"name\": \"Grace\", \"age\": 34}. Print the name of the second person.",
+    "starter_code": "people = [\n    {\"name\": \"Ada\", \"age\": 28},\n    {\"name\": \"Grace\", \"age\": 34},\n]\n\n# print the name of the second person\n",
+    "hint": "print(people[1][\"name\"])",
+    "check": {
+      "type": "stdout_contains",
+      "value": "Grace"
+    }
+  },
+  {
+    "id": "return_values",
+    "title": "Return Values",
+    "group": "Functions & Code Organization",
+    "explanation": "A function can send a value back to whoever called it using return. Without return, a function gives back None.\n\nExample:\ndef add(a, b):\n    return a + b\n\nresult = add(2, 3)\nprint(result)   # 5",
+    "task": "Write a function add(a, b) that returns the sum of a and b. Call add(4, 7) and print the result.",
+    "starter_code": "def add(a, b):\n    pass\n\nprint(add(4, 7))\n",
+    "hint": "return a + b inside the function.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "11"
+    }
+  },
+  {
+    "id": "default_kwargs",
+    "title": "Default & Keyword Arguments",
+    "group": "Functions & Code Organization",
+    "explanation": "Parameters can have default values, used when the caller doesn't provide that argument. You can also call functions using keyword arguments (name=value) in any order.\n\nExample:\ndef greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Ada\"))",
+    "task": "Write a function power(base, exponent=2) that returns base ** exponent. Call power(3) and print the result (should be 9).",
+    "starter_code": "def power(base, exponent=2):\n    pass\n\nprint(power(3))\n",
+    "hint": "return base ** exponent",
+    "check": {
+      "type": "stdout_contains",
+      "value": "9"
+    }
+  },
+  {
+    "id": "args_kwargs",
+    "title": "*args and **kwargs",
+    "group": "Functions & Code Organization",
+    "explanation": "*args collects any number of extra positional arguments into a tuple. **kwargs collects extra keyword arguments into a dictionary.\n\nExample:\ndef total(*nums):\n    return sum(nums)\n\nprint(total(1, 2, 3))   # 6",
+    "task": "Write a function total(*nums) that returns the sum of all numbers passed in. Call total(1, 2, 3, 4) and print the result (should be 10).",
+    "starter_code": "def total(*nums):\n    pass\n\nprint(total(1, 2, 3, 4))\n",
+    "hint": "return sum(nums) -- nums is a tuple of every positional argument passed in.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "10"
+    }
+  },
+  {
+    "id": "scope_basics",
+    "title": "Scope: Local vs Global",
+    "group": "Functions & Code Organization",
+    "explanation": "A variable defined inside a function is local -- it only exists while that function runs. A variable defined outside any function is global and can be read from inside functions.\n\nExample:\ncount = 0\ndef show():\n    print(count)\nshow()",
+    "task": "You have a global multiplier = 3. Write a function scale(n) that returns n * multiplier. Call scale(5) and print the result (should be 15).",
+    "starter_code": "multiplier = 3\n\ndef scale(n):\n    pass\n\nprint(scale(5))\n",
+    "hint": "return n * multiplier -- functions can read global variables without any special keyword.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "15"
+    }
+  },
+  {
+    "id": "lambda_functions",
+    "title": "Lambda Functions",
+    "group": "Functions & Code Organization",
+    "explanation": "A lambda is a small, unnamed function written in one line: lambda arguments: expression.\n\nExample:\nsquare = lambda x: x * x\nprint(square(5))   # 25",
+    "task": "Create a lambda called cube that returns its input raised to the power of 3. Call cube(3) and print the result (should be 27).",
+    "starter_code": "cube = lambda x: x\n\nprint(cube(3))\n",
+    "hint": "cube = lambda x: x ** 3",
+    "check": {
+      "type": "stdout_contains",
+      "value": "27"
+    }
+  },
+  {
+    "id": "recursion_intro",
+    "title": "Recursion",
+    "group": "Functions & Code Organization",
+    "explanation": "A recursive function calls itself with a smaller version of the problem, until it hits a base case that stops the recursion.\n\nExample:\ndef countdown(n):\n    if n <= 0:\n        print(\"Liftoff!\")\n        return\n    print(n)\n    countdown(n - 1)",
+    "task": "Write a recursive function factorial(n) returning n! (n * (n-1) * ... * 1), with factorial(0) = 1 as the base case. Print factorial(5) (should be 120).",
+    "starter_code": "def factorial(n):\n    if n == 0:\n        return 1\n    # recursive case\n\nprint(factorial(5))\n",
+    "hint": "return n * factorial(n - 1)",
+    "check": {
+      "type": "stdout_contains",
+      "value": "120"
+    }
+  },
+  {
+    "id": "string_formatting",
+    "title": "Advanced String Formatting",
+    "group": "Strings & Text Processing",
+    "explanation": "f-strings support formatting specs after a colon, e.g. {value:.2f} rounds a float to 2 decimal places.\n\nExample:\nprice = 19.5\nprint(f\"${price:.2f}\")   # $19.50",
+    "task": "Given price = 4.5, print it formatted to exactly 2 decimal places with a dollar sign in front (should print $4.50).",
+    "starter_code": "price = 4.5\n\n# print price formatted as $X.XX\n",
+    "hint": "print(f\"${price:.2f}\")",
+    "check": {
+      "type": "stdout_contains",
+      "value": "$4.50"
+    }
+  },
+  {
+    "id": "regex_intro",
+    "title": "Regular Expressions (intro)",
+    "group": "Strings & Text Processing",
+    "explanation": "The re module lets you search text with patterns. re.findall(pattern, text) returns every match. \\d matches a digit, + means 'one or more'.\n\nExample:\nimport re\ntext = \"I have 3 cats and 12 fish\"\nprint(re.findall(r\"\\d+\", text))   # ['3', '12']",
+    "task": "Using re, find all the numbers in the text below and print the list of matches.",
+    "starter_code": "import re\n\ntext = \"Order 42 has 7 items, order 43 has 2\"\n\n# use re.findall to find all numbers in text, then print them\n",
+    "hint": "print(re.findall(r\"\\d+\", text))",
+    "check": {
+      "type": "stdout_contains",
+      "value": "['42', '7', '43', '2']"
+    }
+  },
+  {
+    "id": "file_io_text",
+    "title": "Reading & Writing Text Files",
+    "group": "Files & Data",
+    "explanation": "open(path, \"w\") lets you write to a file. path.write_text(text) (pathlib) does the same in one line, and path.read_text() reads it back.\n\nExample:\nfrom pathlib import Path\np = Path(\"greeting.txt\")\np.write_text(\"Hello, file!\")\nprint(p.read_text())",
+    "task": "Using LESSON_DIR (already provided as a Path), write \"Hello, file!\" to a file called notes.txt, then read it back and print it.",
+    "starter_code": "path = LESSON_DIR / \"notes.txt\"\n\n# write \"Hello, file!\" to path, then read it back and print it\n",
+    "hint": "path.write_text(\"Hello, file!\") then print(path.read_text())",
+    "check": {
+      "type": "file_contains",
+      "path": "notes.txt",
+      "value": "Hello, file!"
+    }
+  },
+  {
+    "id": "csv_files",
+    "title": "Working with CSV Files",
+    "group": "Files & Data",
+    "explanation": "CSV (comma-separated values) files store table-like data as plain text. The csv module makes reading/writing them easy, but for simple cases you can just write comma-joined lines directly.\n\nExample:\nimport csv\nwith open(\"data.csv\", \"w\", newline=\"\") as f:\n    writer = csv.writer(f)\n    writer.writerow([\"name\", \"age\"])",
+    "task": "Using LESSON_DIR, write a CSV file called people.csv with a header row 'name,age' and one data row 'Ada,28'.",
+    "starter_code": "path = LESSON_DIR / \"people.csv\"\n\n# write the header and one row to path\n",
+    "hint": "path.write_text(\"name,age\\nAda,28\\n\") works fine for a simple case like this.",
+    "check": {
+      "type": "file_contains",
+      "path": "people.csv",
+      "value": "Ada,28"
+    }
+  },
+  {
+    "id": "json_files",
+    "title": "Working with JSON Files",
+    "group": "Files & Data",
+    "explanation": "The json module converts Python dicts/lists to JSON text (json.dump/json.dumps) and back (json.load/json.loads). This is exactly how Python Practice Program's own lessons.json works!\n\nExample:\nimport json\ndata = {\"name\": \"Ada\"}\nwith open(\"data.json\", \"w\") as f:\n    json.dump(data, f)",
+    "task": "Using LESSON_DIR, save {\"title\": \"Dune\"} to book.json using json.dump, then read it back with json.load and print the 'title' value.",
+    "starter_code": "import json\n\npath = LESSON_DIR / \"book.json\"\ndata = {\"title\": \"Dune\"}\n\n# write data to path as JSON, then read it back and print data['title']\n",
+    "hint": "with open(path, 'w') as f: json.dump(data, f) -- then with open(path) as f: loaded = json.load(f); print(loaded['title'])",
+    "check": {
+      "type": "stdout_contains",
+      "value": "Dune"
+    }
+  },
+  {
+    "id": "pathlib_basics",
+    "title": "Pathlib Basics",
+    "group": "Files & Data",
+    "explanation": "pathlib.Path represents file paths as objects instead of raw strings, with handy methods: .exists(), .write_text(), .read_text(), and the / operator to join paths.\n\nExample:\nfrom pathlib import Path\np = Path(\"folder\") / \"file.txt\"\nprint(p)",
+    "task": "Using LESSON_DIR, build a path to example.txt, write \"pathlib works!\" to it, then print whether the file exists using .exists().",
+    "starter_code": "path = LESSON_DIR / \"example.txt\"\n\n# write to path, then print path.exists()\n",
+    "hint": "path.write_text(\"pathlib works!\"), then print(path.exists())",
+    "check": {
+      "type": "file_contains",
+      "path": "example.txt",
+      "value": "pathlib works!"
+    }
+  },
+  {
+    "id": "try_except",
+    "title": "Try / Except",
+    "group": "Error Handling & Debugging",
+    "explanation": "try/except lets your program handle errors gracefully instead of crashing. Code in the try block runs; if it raises an error matching the except, that block runs instead.\n\nExample:\ntry:\n    result = 10 / 0\nexcept ZeroDivisionError:\n    print(\"Can't divide by zero!\")",
+    "task": "Try converting the string \"abc\" to an int (this raises ValueError). Catch it and print \"That's not a number!\" instead of crashing.",
+    "starter_code": "value = \"abc\"\n\n# try converting value to int; on ValueError, print \"That's not a number!\"\n",
+    "hint": "try:\\n    int(value)\\nexcept ValueError:\\n    print(\"That's not a number!\")",
+    "check": {
+      "type": "stdout_contains",
+      "value": "That's not a number!"
+    }
+  },
+  {
+    "id": "custom_exceptions",
+    "title": "Custom Exceptions",
+    "group": "Error Handling & Debugging",
+    "explanation": "You can define your own exception types by creating a class that inherits from Exception, and raise them with raise. This lets you signal specific problems in your own code.\n\nExample:\nclass NegativeAgeError(Exception):\n    pass",
+    "task": "Define TooSmallError(Exception). Write check_size(n) that raises TooSmallError if n < 10. Call it with 5 inside a try/except that catches TooSmallError and prints \"Too small!\".",
+    "starter_code": "class TooSmallError(Exception):\n    pass\n\ndef check_size(n):\n    pass\n\ntry:\n    check_size(5)\nexcept TooSmallError:\n    print(\"Too small!\")\n",
+    "hint": "Inside check_size: if n < 10: raise TooSmallError()",
+    "check": {
+      "type": "stdout_contains",
+      "value": "Too small!"
+    }
+  },
+  {
+    "id": "debugging_techniques",
+    "title": "Debugging Techniques",
+    "group": "Error Handling & Debugging",
+    "explanation": "When something's wrong, print() statements showing variable values at each step are the fastest way to see what's actually happening. Reading a traceback from the bottom up tells you the exact line and type of error.\n\nExample:\nprint(f\"DEBUG: x = {x}, y = {y}\")",
+    "task": "The code below should print the average of [10, 20, 30] but has a bug. Add a debug print showing total and count, then fix it so it prints the correct average (20.0).",
+    "starter_code": "numbers = [10, 20, 30]\ntotal = sum(numbers)\ncount = len(numbers)\n\n# add a debug print here, then print the correct average\naverage = total  # bug: this isn't dividing by count\nprint(average)\n",
+    "hint": "average = total / count -- and a debug line like print(f\"DEBUG: total={total}, count={count}\") right before it.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "20.0"
+    }
+  },
+  {
+    "id": "attributes_methods",
+    "title": "Attributes & Methods",
+    "group": "Object-Oriented Programming",
+    "explanation": "An object's attributes are its data (set in __init__), and its methods are functions that belong to it and use self to access those attributes.\n\nExample:\nclass Circle:\n    def __init__(self, radius):\n        self.radius = radius\n    def area(self):\n        return 3.14159 * self.radius ** 2",
+    "task": "Define Rectangle with __init__(self, width, height) and area(self) returning width * height. Create Rectangle(4, 5) and print its area (should be 20).",
+    "starter_code": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        pass\n\nrect = Rectangle(4, 5)\nprint(rect.area())\n",
+    "hint": "return self.width * self.height",
+    "check": {
+      "type": "stdout_contains",
+      "value": "20"
+    }
+  },
+  {
+    "id": "init_self_deepdive",
+    "title": "__init__ and self, Deep Dive",
+    "group": "Object-Oriented Programming",
+    "explanation": "self refers to the specific object a method was called on. Every method inside a class takes self as its first parameter (Python passes it automatically).\n\nExample:\nclass Counter:\n    def __init__(self):\n        self.count = 0\n    def increment(self):\n        self.count += 1",
+    "task": "Define Counter with __init__ setting self.count = 0, and increment(self) adding 1 to self.count. Create a Counter, call increment() three times, then print counter.count (should be 3).",
+    "starter_code": "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def increment(self):\n        pass\n\ncounter = Counter()\ncounter.increment()\ncounter.increment()\ncounter.increment()\nprint(counter.count)\n",
+    "hint": "self.count += 1 inside increment.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "3"
+    }
+  },
+  {
+    "id": "inheritance",
+    "title": "Inheritance",
+    "group": "Object-Oriented Programming",
+    "explanation": "A class can inherit from another, reusing its attributes/methods and overriding some. Written as class Child(Parent):.\n\nExample:\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return f\"{self.name} makes a sound\"\n\nclass Dog(Animal):\n    def speak(self):\n        return f\"{self.name} barks\"",
+    "task": "Define Cat(Animal) that overrides speak() to return f\"{self.name} meows\". Create Cat(\"Tom\") and print the result of speak().",
+    "starter_code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return f\"{self.name} makes a sound\"\n\nclass Cat(Animal):\n    pass\n\ntom = Cat(\"Tom\")\nprint(tom.speak())\n",
+    "hint": "Inside Cat: def speak(self): return f\"{self.name} meows\" -- this overrides the parent's version.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "Tom meows"
+    }
+  },
+  {
+    "id": "class_vs_instance_vars",
+    "title": "Class vs Instance Variables",
+    "group": "Object-Oriented Programming",
+    "explanation": "A class variable is shared by every instance (defined directly in the class body). An instance variable belongs to just one object (set via self.x in __init__).\n\nExample:\nclass Dog:\n    species = \"Canis familiaris\"\n    def __init__(self, name):\n        self.name = name",
+    "task": "Define Robot with a class variable units_built = 0. In __init__(self, name), set self.name and increase Robot.units_built by 1. Create three robots, then print Robot.units_built (should be 3).",
+    "starter_code": "class Robot:\n    units_built = 0\n\n    def __init__(self, name):\n        self.name = name\n        # increase the shared class variable here\n\nr1 = Robot(\"R1\")\nr2 = Robot(\"R2\")\nr3 = Robot(\"R3\")\nprint(Robot.units_built)\n",
+    "hint": "Robot.units_built += 1 inside __init__.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "3"
+    }
+  },
+  {
+    "id": "magic_methods",
+    "title": "Magic Methods",
+    "group": "Object-Oriented Programming",
+    "explanation": "Magic (dunder) methods let your objects work with built-in syntax. __str__ controls what print(obj) shows.\n\nExample:\nclass Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"",
+    "task": "Define Point with __init__(self, x, y) and __str__(self) returning f\"({self.x}, {self.y})\". Create Point(3, 4) and print it directly (should print (3, 4)).",
+    "starter_code": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        pass\n\np = Point(3, 4)\nprint(p)\n",
+    "hint": "return f\"({self.x}, {self.y})\" inside __str__.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "(3, 4)"
+    }
+  },
+  {
+    "id": "importing_modules",
+    "title": "Importing Modules",
+    "group": "Modules & Standard Library",
+    "explanation": "import module gives access to everything in it via module.name. from module import name pulls a specific thing directly into your namespace.\n\nExample:\nimport math\nprint(math.sqrt(16))   # 4.0",
+    "task": "Import the math module and print math.sqrt(81) (should print 9.0).",
+    "starter_code": "# import math, then print math.sqrt(81)\n",
+    "hint": "import math\nprint(math.sqrt(81))",
+    "check": {
+      "type": "stdout_contains",
+      "value": "9.0"
+    }
+  },
+  {
+    "id": "useful_stdlib",
+    "title": "Useful Standard Library Modules",
+    "group": "Modules & Standard Library",
+    "explanation": "Python ships with a huge standard library: random for randomness, datetime for dates/times, os/sys for the OS and interpreter, math for math functions.\n\nExample:\nimport random\nrandom.seed(1)\nprint(random.randint(1, 10))   # deterministic because of the seed",
+    "task": "Import random, call random.seed(42) (so the result is deterministic), then print random.randint(1, 100).",
+    "starter_code": "import random\n\nrandom.seed(42)\n# print a random integer between 1 and 100\n",
+    "hint": "print(random.randint(1, 100))",
+    "check": {
+      "type": "stdout_contains",
+      "value": "82"
+    }
+  },
+  {
+    "id": "writing_own_module",
+    "title": "Writing Your Own Module",
+    "group": "Modules & Standard Library",
+    "explanation": "Any .py file can be imported as a module by other Python files in the same folder -- this is how you split a big program into organized pieces, exactly how Python Practice Program itself is split into runner.py, checker.py, gui.py, etc.\n\nExample (in shapes.py):\ndef square_area(side):\n    return side ** 2\n# elsewhere: from shapes import square_area",
+    "task": "This lesson is conceptual since we can't create a second file here. Simulate the idea: define square_area(side) (as if it lived in its own shapes.py) returning side ** 2, then print square_area(5) (should be 25).",
+    "starter_code": "def square_area(side):\n    pass\n\nprint(square_area(5))\n",
+    "hint": "return side ** 2",
+    "check": {
+      "type": "stdout_contains",
+      "value": "25"
+    }
+  },
+  {
+    "id": "venv_and_pip",
+    "title": "Virtual Environments & pip",
+    "group": "Modules & Standard Library",
+    "explanation": "A virtual environment (venv) is an isolated Python install for one project, so installed packages don't clash between projects. You create one with `python -m venv venv`, activate it, then use `pip install package_name` -- exactly how PyForge's requirements.txt gets installed.\n\nThis lesson is conceptual (there's no terminal here). Read the explanation, then print the commands you'd run.",
+    "task": "Print, one per line, the commands you'd run to: create a venv named 'venv', activate it on Windows, and install a package called 'requests'.",
+    "starter_code": "# print the three commands, one per line\n",
+    "hint": "print(\"python -m venv venv\")\\nprint(\"venv\\\\Scripts\\\\activate\")\\nprint(\"pip install requests\")",
+    "check": {
+      "type": "stdout_contains",
+      "value": "python -m venv venv"
+    }
+  },
+  {
+    "id": "cli_args",
+    "title": "Command-Line Arguments",
+    "group": "Intermediate Practical Skills",
+    "explanation": "Real scripts often take input from the command line. sys.argv is a raw list of arguments; argparse is the friendlier standard way to define named options like --name.\n\nExample (as a real script run as `python greet.py --name Ada`):\nimport argparse\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--name\")\nargs = parser.parse_args()\n\nSince this editor can't take real command-line input, we simulate the arguments directly.",
+    "task": "Build an ArgumentParser with a --name argument, call parser.parse_args([\"--name\", \"Ada\"]), and print f\"Hello, {args.name}!\".",
+    "starter_code": "import argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--name\")\nargs = parser.parse_args([\"--name\", \"Ada\"])\n\n# print a greeting using args.name\n",
+    "hint": "print(f\"Hello, {args.name}!\")",
+    "check": {
+      "type": "stdout_contains",
+      "value": "Hello, Ada!"
+    }
+  },
+  {
+    "id": "calling_web_api",
+    "title": "Calling a Web API (concept)",
+    "group": "Intermediate Practical Skills",
+    "explanation": "Real APIs return JSON, usually fetched with requests.get(url).json(), giving you a Python dict. Since Python Practice Program lessons run offline, we simulate that response as a plain dict -- the parsing logic is identical either way.\n\nExample:\nresponse = {\"weather\": {\"temp_f\": 72}}\nprint(response[\"weather\"][\"temp_f\"])",
+    "task": "Given the simulated API response below, extract the user's name and print it.",
+    "starter_code": "response = {\"user\": {\"id\": 7, \"name\": \"Ada\"}, \"status\": \"ok\"}\n\n# extract and print response['user']['name']\n",
+    "hint": "print(response[\"user\"][\"name\"])",
+    "check": {
+      "type": "stdout_contains",
+      "value": "Ada"
+    }
+  },
+  {
+    "id": "basic_testing",
+    "title": "Basic Testing with assert",
+    "group": "Intermediate Practical Skills",
+    "explanation": "assert condition raises an error if condition is False -- a simple way to check your code does what you think. Testing frameworks like unittest build on this idea.\n\nExample:\ndef add(a, b):\n    return a + b\nassert add(2, 3) == 5\nprint(\"Test passed!\")",
+    "task": "Write square(n) returning n * n. Add an assert checking square(4) == 16, then print \"All tests passed!\".",
+    "starter_code": "def square(n):\n    pass\n\nassert square(4) == 16\nprint(\"All tests passed!\")\n",
+    "hint": "return n * n -- if that's right, the assert won't raise, and the print will run.",
+    "check": {
+      "type": "stdout_contains",
+      "value": "All tests passed!"
+    }
+  },
+  {
+    "id": "iterators_generators",
+    "title": "Iterators & Generators",
+    "group": "Intermediate Practical Skills",
+    "explanation": "A generator function uses yield instead of return to produce values one at a time. You loop over it just like a list.\n\nExample:\ndef countdown(n):\n    while n > 0:\n        yield n\n        n -= 1",
+    "task": "Write a generator squares(n) yielding the square of each number from 1 to n. Loop over squares(3) and print each value.",
+    "starter_code": "def squares(n):\n    for i in range(1, n + 1):\n        pass  # yield the square of i\n\nfor value in squares(3):\n    print(value)\n",
+    "hint": "yield i * i",
+    "check": {
+      "type": "stdout_contains",
+      "value": "1\n4\n9"
+    }
+  },
+  {
+    "id": "decorators_intro",
+    "title": "Decorators (intro)",
+    "group": "Intermediate Practical Skills",
+    "explanation": "A decorator wraps a function to add behavior before/after it runs, without changing the function's own code. Written with @decorator_name above a function.\n\nExample:\ndef shout(func):\n    def wrapper():\n        print(\"Before!\")\n        func()\n        print(\"After!\")\n    return wrapper",
+    "task": "Write a decorator shout and apply it to greet(), which prints \"Hi there\". Calling greet() should print Before!, then Hi there, then After!.",
+    "starter_code": "def shout(func):\n    def wrapper():\n        pass\n    return wrapper\n\n@shout\ndef greet():\n    print(\"Hi there\")\n\ngreet()\n",
+    "hint": "Inside wrapper: print(\"Before!\"); func(); print(\"After!\")",
+    "check": {
+      "type": "stdout_contains",
+      "value": "Before!\nHi there\nAfter!"
+    }
+  },
+  {
+    "id": "project_todo_list",
+    "title": "Capstone: Command-Line To-Do List",
+    "group": "Capstone Mini-Projects",
+    "explanation": "Time to combine everything: functions, lists, and dictionaries. A to-do app just needs a list of task dicts, and functions to add/complete tasks. (A full CLI version would wrap this in a loop reading input() -- you've already learned everything needed for that too.)",
+    "task": "Write add_task(tasks, name) that appends {'name': name, 'done': False}, and complete_task(tasks, name) that finds the matching task and sets 'done' to True. Add \"Buy milk\" and \"Walk dog\", complete \"Buy milk\", then print tasks.",
+    "starter_code": "tasks = []\n\ndef add_task(tasks, name):\n    pass\n\ndef complete_task(tasks, name):\n    pass\n\nadd_task(tasks, \"Buy milk\")\nadd_task(tasks, \"Walk dog\")\ncomplete_task(tasks, \"Buy milk\")\nprint(tasks)\n",
+    "hint": "add_task: tasks.append({'name': name, 'done': False}). complete_task: loop through tasks, and when t['name'] == name, set t['done'] = True.",
+    "check": {
+      "type": "var_equals",
+      "var": "tasks",
+      "value": [
+        {
+          "name": "Buy milk",
+          "done": true
+        },
+        {
+          "name": "Walk dog",
+          "done": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "project_text_adventure",
+    "title": "Capstone: Text Adventure Room Descriptions",
+    "group": "Capstone Mini-Projects",
+    "explanation": "Text adventures are mostly conditionals mapping player state (like current room) to text. This builds the core lookup logic -- a real game would wrap it in a loop reading the player's input() to move between rooms.",
+    "task": "Write describe_room(room_name) returning \"A dark hallway.\" for \"hallway\" and \"Smells like fresh bread.\" for \"kitchen\". Print both descriptions.",
+    "starter_code": "def describe_room(room_name):\n    pass\n\nprint(describe_room(\"hallway\"))\nprint(describe_room(\"kitchen\"))\n",
+    "hint": "if room_name == \"hallway\": return \"A dark hallway.\" elif room_name == \"kitchen\": return \"Smells like fresh bread.\"",
+    "check": {
+      "type": "stdout_contains",
+      "value": "A dark hallway.\nSmells like fresh bread."
+    }
+  },
+  {
+    "id": "project_file_organizer",
+    "title": "Capstone: File Organizer Logic",
+    "group": "Capstone Mini-Projects",
+    "explanation": "A file organizer script groups filenames by type so it can move them into folders. This builds the categorizing logic -- a real script would use the os/pathlib modules you already learned to actually move the files.",
+    "task": "Write categorize(files) returning a dict with keys 'images' (.png/.jpg), 'docs' (.txt/.pdf), and 'other' (anything else), grouping the given filenames. Store the result in `result` and print it.",
+    "starter_code": "files = [\"photo.png\", \"notes.txt\", \"song.mp3\", \"report.pdf\", \"logo.jpg\"]\n\ndef categorize(files):\n    pass\n\nresult = categorize(files)\nprint(result)\n",
+    "hint": "Start with images=[], docs=[], other=[]; loop over files checking f.endswith(...) for each extension; return {'images': images, 'docs': docs, 'other': other}.",
+    "check": {
+      "type": "var_equals",
+      "var": "result",
+      "value": {
+        "images": [
+          "photo.png",
+          "logo.jpg"
+        ],
+        "docs": [
+          "notes.txt",
+          "report.pdf"
+        ],
+        "other": [
+          "song.mp3"
+        ]
+      }
+    }
+  },
+  {
+    "id": "project_calculator",
+    "title": "Capstone: Unit Converter",
+    "group": "Capstone Mini-Projects",
+    "explanation": "A calculator/converter is just a function wrapping a formula. This is the core logic -- a real CLI version would read the value from input() or sys.argv, both of which you've already learned.",
+    "task": "Write celsius_to_fahrenheit(c) returning c * 9 / 5 + 32. Print the result of converting 20 degrees Celsius (should print 68.0).",
+    "starter_code": "def celsius_to_fahrenheit(c):\n    pass\n\nprint(celsius_to_fahrenheit(20))\n",
+    "hint": "return c * 9 / 5 + 32",
+    "check": {
+      "type": "stdout_contains",
+      "value": "68.0"
+    }
+  },
+  {
+    "id": "project_data_fetcher",
+    "title": "Capstone: Filtering Scraped Data",
+    "group": "Capstone Mini-Projects",
+    "explanation": "A common real task: given raw text (like a scraped web page or log file), filter it down to just the lines you care about, using the list comprehensions and string methods you already learned.",
+    "task": "Given page_lines below, use a list comprehension to find every line containing 'price', store it in matches, and print it.",
+    "starter_code": "page_lines = [\n    \"Product: Widget\",\n    \"price: $9.99\",\n    \"In stock: yes\",\n    \"price: $14.50\",\n]\n\n# build matches using a list comprehension, then print it\nmatches = []\nprint(matches)\n",
+    "hint": "matches = [line for line in page_lines if \"price\" in line]",
+    "check": {
+      "type": "var_equals",
+      "var": "matches",
+      "value": [
+        "price: $9.99",
+        "price: $14.50"
+      ]
+    }
+  },
+  {
+    "id": "project_tkinter_notes",
+    "title": "Capstone: Design Your Own App's First Feature",
+    "group": "Capstone Mini-Projects",
+    "explanation": "Python Practice Program's own prefab/lesson approach treats UI as data rather than hand-written widget code every time. Describe a widget as a dictionary, and a small function can build the real thing later.\n\nExample:\nbutton_spec = {\"type\": \"button\", \"text\": \"Save\", \"action\": \"save_note\"}\n# a real app would read this dict and call tk.Button(text=spec['text'], ...)",
+    "task": "Design (as data) the first feature of your own app: a dictionary called feature with keys 'type' (\"button\"), 'text' (a label you'd want on the button), and 'action' (what it should do). Print feature.",
+    "starter_code": "feature = {\n    \"type\": \"button\",\n    \"text\": \"\",\n    \"action\": \"\",\n}\n\nprint(feature)\n",
+    "hint": "Fill in real values for 'text' and 'action', e.g. text: 'Save Note', action: 'save_note_to_file'. The check just needs all three keys present with non-empty values.",
+    "check": {
+      "type": "dict_has_keys",
+      "var": "feature",
+      "keys": [
+        "type",
+        "text",
+        "action"
+      ]
+    }
+  }
+]
